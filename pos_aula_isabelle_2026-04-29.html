@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Resumo Pós-Aula — Isabelle — CZK English</title>
+<style>
+    :root{
+      --page-bg: #f4f7fa;
+      --card-bg: #fff;
+      --accent: #2f86e6;
+      --accent-dark: #1f6fd1;
+      --green: #36b37e;
+      --muted: #6b7280;
+      --border: #e6eef8;
+      --box-radius: 12px;
+      --card-width: 720px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      background:var(--page-bg);
+      font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:48px 20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--card-width);
+      background:var(--card-bg);
+      border-radius:18px;
+      padding:28px;
+      box-shadow:0 6px 22px rgba(33,47,60,0.06);
+      border:1px solid rgba(15,33,64,0.03);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:8px;
+    }
+
+    .badge{
+      background:linear-gradient(180deg,#fff,#f2fbff);
+      border:1px solid var(--border);
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--accent);
+      font-weight:700;
+      font-size:0.85rem;
+    }
+
+    h1{
+      margin:0;
+      font-size:1.3rem;
+      color:#0f1724;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:0.92rem;
+      margin-top:6px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 14px rgba(47,134,230,0.12);
+    }
+
+    .btn.secondary{
+      background:#fff;
+      color:var(--accent);
+      border:1px solid var(--border);
+      box-shadow:none;
+    }
+
+    main{margin-top:18px;}
+    section{margin-top:18px;}
+
+    .panel{
+      background:#fbfdff;
+      border-radius:12px;
+      padding:16px;
+      border:1px solid var(--border);
+    }
+
+    .outline-card{
+      border-radius:10px;
+      border:1px solid var(--border);
+      padding:16px;
+      background:#fff;
+    }
+
+    /* Vocabulary boxes */
+    .vocab-grid{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .vocab{
+      flex:1;
+      min-width:220px;
+      border-radius:10px;
+      padding:14px;
+      border:2px solid #dfeefe;
+      background:#fff;
+    }
+
+    .vocab.green{
+      border-color:#c9f3dc;
+      background:#f5fff6;
+    }
+
+    .vocab h3{
+      margin:0;
+      font-size:1rem;
+      color:#154360;
+    }
+
+    .vocab p{
+      margin:8px 0 0 0;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    /* Transcrição / gravação buttons */
+    .media-row{
+      display:flex;
+      gap:14px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .media-btn{
+      background:#fff;
+      border:1px solid var(--border);
+      padding:12px 16px;
+      border-radius:10px;
+      font-weight:700;
+      color:var(--accent);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      min-width:200px;
+      justify-content:center;
+    }
+
+    /* Homework box */
+    .homework{
+      background:#f3fff6;
+      border:1px solid #d7f5df;
+      border-radius:10px;
+      padding:14px;
+      margin-top:10px;
+    }
+
+    /* ===== TALK TIME – TABELA RETANGULAR ===== */
+    .speaking{
+      margin-top:18px;
+      padding:16px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      border:1px solid var(--border);
+      max-width:640px;
+    }
+
+    .speaking h2{
+      margin:0 0 10px 0;
+      font-size:1.05rem;
+      color:#0f1724;
+    }
+
+    .talk-table{
+      width:100%;
+      border-collapse:collapse;
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+      border:1px solid #e1e9f5;
+      font-size:0.9rem;
+    }
+
+    .talk-table th,
+    .talk-table td{
+      padding:8px 10px;
+      text-align:left;
+    }
+
+    .talk-table th{
+      background:#eef4ff;
+      color:#1b3556;
+      font-weight:700;
+      border-bottom:1px solid #dde6fa;
+    }
+
+    .row-teacher{
+      background:#e7f2ff; /* azul clarinho */
+    }
+
+    .row-student{
+      background:#e8f7ef; /* verde clarinho */
+    }
+
+    .talk-label{
+      font-weight:700;
+    }
+
+    .talk-percent{
+      font-weight:700;
+      color:#0f1724;
+    }
+
+    .talk-time{
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:0.9rem;
+      text-align:center;
+    }
+
+    /* responsive */
+    @media (max-width:720px){
+      .card{padding:18px;border-radius:14px;}
+      .vocab-grid{flex-direction:column;}
+      .media-row{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+<article class="card" role="main">
+<header>
+<div>
+<div style="display:flex;gap:10px;align-items:center;">
+<span class="badge">PÓS-AULA</span>
+<h1>In, On e At — Eventos, lugares e revisão gramatical</h1>
+</div>
+<div class="meta" style="margin-top:8px;"><strong>Professor:</strong> César  •  <strong>Aluno:</strong> Isabelle  •  <strong>Data:</strong> 29/04/2026</div>
+</div>
+<div class="actions">
+<a class="btn" href="#" onclick="window.print();return false;">Imprimir / Salvar PDF</a>
+</div>
+</header>
+<main>
+<section class="panel">
+<p style="margin:0;font-weight:600;color:#08325a;">Resumo da aula sobre eventos culturais, preposições <strong>in, on e at</strong>, perguntas com <em>when / where / what time</em> e revisão de sujeito e verbo.</p>
+</section>
+<section>
+<h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+<div class="outline-card">
+<p style="margin:0 0 8px 0;">
+  📘 Nesta aula, começamos com uma conversa rápida sobre cansaço, rotina de trabalho, feriado, aniversário do pai da Isabelle e alguns acontecimentos da semana. Depois voltamos ao livro para trabalhar eventos culturais e revisar vocabulário de apresentações, filmes, shows e atividades em parques.
+</p>
+<p style="margin:0 0 8px 0;">
+  A parte principal da aula foi dedicada às preposições <strong>in, on e at</strong>, tanto para <strong>tempo</strong> quanto para <strong>lugar</strong>. Revisamos a lógica geral: <strong>at</strong> costuma ser mais específico, <strong>on</strong> fica em um meio-termo, e <strong>in</strong> aparece em contextos mais amplos. Praticamos exemplos como <em>at 2 p.m.</em>, <em>on Saturday</em>, <em>in February</em>, <em>on Spring Street</em>, <em>at the Park Arts Theater</em> e <em>in the United States</em>.
+</p>
+<p style="margin:0 0 8px 0;">
+  Também analisamos eventos de um festival: <em>kite-making workshop</em>, <em>Japanese play</em>, <em>Korean fan dance</em>, <em>Chinese movie</em> e <em>Javanese concert</em>. A partir dessas informações, treinamos perguntas com <strong>what time</strong>, <strong>where</strong> e <strong>when</strong>, sempre conectando a resposta correta com <strong>in, on</strong> ou <strong>at</strong>.
+</p>
+<p style="margin:0;">
+  No final, fizemos uma revisão gramatical identificando <strong>sujeito</strong> e <strong>verbo</strong> nas frases. Trabalhamos exemplos como <em>My sister loves heavy metal</em>, <em>Gil’s cousin goes...</em>, <em>That is...</em> e <em>We are...</em>, reforçando que o sujeito é quem realiza a ação, enquanto outras partes da frase podem ser objeto ou complemento.
+</p>
+</div>
+</section>
+<section>
+<h2 style="margin-bottom:8px;">Key Vocabulary</h2>
+<div class="vocab-grid">
+<div class="vocab">
+<h3>Fan dance</h3>
+<p style="margin-top:8px;font-size:0.92rem;color:var(--muted);"><em>(pt) dança com leques</em><br/><small>The Korean group performed a beautiful fan dance.</small></p>
+</div>
+<div class="vocab green">
+<h3>Set in</h3>
+<p style="margin-top:8px;font-size:0.92rem;color:var(--muted);"><em>(pt) ambientado em / que se passa em</em><br/><small>The movie is set in southern China.</small></p>
+</div>
+</div>
+</section>
+<!-- NOVOS TÓPICOS: VOCABULÁRIO DA AULA, FRASES MODELO, CORREÇÕES -->
+<section>
+<h2 style="margin-bottom:8px;">Vocabulário da aula</h2>
+<div class="outline-card">
+<h3 style="margin-top:0;">Eventos e atividades</h3>
+<ul>
+<li><strong>a talk</strong> – uma palestra / conversa apresentada ao público</li>
+<li><strong>a game</strong> – um jogo / partida</li>
+<li><strong>a concert</strong> – um show / concerto</li>
+<li><strong>an exhibit</strong> – uma exposição</li>
+<li><strong>a play</strong> – uma peça de teatro</li>
+<li><strong>a workshop</strong> – uma oficina / atividade prática</li>
+<li><strong>kite-making workshop</strong> – oficina de fazer pipas</li>
+<li><strong>fly a kite</strong> – soltar pipa</li>
+<li><strong>recital</strong> – recital / apresentação musical</li>
+<li><strong>contest</strong> – concurso / competição</li>
+</ul>
+<h3>Vocabulário dos eventos culturais</h3>
+<ul>
+<li><strong>kite</strong> – pipa</li>
+<li><strong>children</strong> – crianças</li>
+<li><strong>Japanese play</strong> – peça japonesa</li>
+<li><strong>Korean dance</strong> – dança coreana</li>
+<li><strong>fan</strong> – ventilador / leque / fã, dependendo do contexto</li>
+<li><strong>fan dance</strong> – dança com leques</li>
+<li><strong>colorful dancers</strong> – dançarinos coloridos</li>
+<li><strong>Chinese movie</strong> – filme chinês</li>
+<li><strong>southern China</strong> – sul da China</li>
+<li><strong>set in</strong> – ambientado em / que se passa em</li>
+<li><strong>Javanese concert</strong> – concerto/show de Java</li>
+<li><strong>drums</strong> – tambores / bateria</li>
+<li><strong>cymbals</strong> – pratos musicais</li>
+<li><strong>gongs</strong> – gongos</li>
+<li><strong>featuring</strong> – com participação de / apresentando</li>
+</ul>
+<h3>Preposições trabalhadas</h3>
+<ul>
+<li><strong>at 2 p.m.</strong> – às 14h</li>
+<li><strong>at 8</strong> – às 8h</li>
+<li><strong>on Saturday</strong> – no sábado</li>
+<li><strong>on Friday and Saturday</strong> – na sexta e no sábado</li>
+<li><strong>in February</strong> – em fevereiro</li>
+<li><strong>in one hour</strong> – em uma hora</li>
+<li><strong>on Spring Street</strong> – na Spring Street</li>
+<li><strong>at the Park Arts Theater</strong> – no Park Arts Theater</li>
+<li><strong>at the Eastern Campus</strong> – no Campus Leste</li>
+<li><strong>on the center stage</strong> – no palco central</li>
+<li><strong>in the United States</strong> – nos Estados Unidos</li>
+</ul>
+<h3>Gramática e leitura</h3>
+<ul>
+<li><strong>subject</strong> – sujeito</li>
+<li><strong>verb</strong> – verbo</li>
+<li><strong>object</strong> – objeto / quem sofre a ação</li>
+<li><strong>object pronoun</strong> – pronome objeto</li>
+<li><strong>loves</strong> – ama / gosta muito</li>
+<li><strong>goes</strong> – vai</li>
+<li><strong>is / are</strong> – formas do verbo <em>be</em></li>
+<li><strong>heavy metal</strong> – heavy metal</li>
+<li><strong>mockingbird</strong> – um tipo de pássaro</li>
+<li><strong>stage</strong> – palco / estágio, dependendo do contexto</li>
+<li><strong>hall</strong> – salão / espaço para eventos; também pode ser corredor em outros contextos</li>
+</ul>
+</div>
+</section>
+<section>
+<h2 style="margin-bottom:8px;">Frases modelo da aula</h2>
+<div class="outline-card">
+<ul>
+<li>What time is the kite-making workshop?</li>
+<li>The kite-making workshop is at 1 p.m.</li>
+<li>Where is the Korean dance?</li>
+<li>The Korean dance is at Valley Park.</li>
+<li>When is the concert?</li>
+<li>The concert is on Saturday.</li>
+<li>The movie is set in southern China.</li>
+<li>The performance can be seen in the Connor Concert Hall.</li>
+<li>The band is playing on the center stage.</li>
+<li>My sister loves heavy metal.</li>
+<li>That is the verb be.</li>
+<li>We are students.</li>
+</ul>
+</div>
+</section>
+<!-- ✅ NOVA SEÇÃO FIXA: CORREÇÕES IMPORTANTES -->
+<section>
+<h2 style="margin-bottom:8px;">Correções importantes</h2>
+<div class="outline-card">
+<h3 style="margin-top:0;">1. <em>Where</em>, <em>when</em> e <em>what time</em></h3>
+<ul>
+<li><strong>Where</strong> pergunta lugar: <em>Where is the art exhibit?</em> – Onde é a exposição?</li>
+<li><strong>When</strong> pergunta quando: <em>When is the concert?</em> – Quando é o show?</li>
+<li><strong>What time</strong> pergunta horário exato: <em>What time is your appointment?</em> – Que horas é seu compromisso?</li>
+</ul>
+<h3>2. <em>In, on, at</em> para tempo</h3>
+<ul>
+<li><strong>at</strong> + hora específica: <em>at 2 p.m.</em>, <em>at 8</em>, <em>at noon</em>.</li>
+<li><strong>on</strong> + dia: <em>on Saturday</em>, <em>on Friday and Saturday</em>.</li>
+<li><strong>in</strong> + mês/ano/período: <em>in February</em>, <em>in 2026</em>, <em>in one hour</em>.</li>
+<li><strong>Correção:</strong> não usar <em>at Saturday</em>. O correto é <strong>on Saturday</strong>.</li>
+</ul>
+<h3>3. <em>In, on, at</em> para lugar</h3>
+<ul>
+<li><strong>at</strong> para lugar específico: <em>at the Park Arts Theater</em>, <em>at the Eastern Campus</em>.</li>
+<li><strong>on</strong> para rua ou superfície: <em>on Spring Street</em>, <em>on the center stage</em>.</li>
+<li><strong>in</strong> para cidade, país, bairro ou área maior: <em>in the United States</em>, <em>in southern China</em>.</li>
+<li><strong>Correção:</strong> <em>at the United States</em> ❌ → <strong>in the United States</strong> ✅.</li>
+</ul>
+<h3>4. Casos que parecem estranhos, mas fazem sentido pelo contexto</h3>
+<ul>
+<li><strong>in the Connor Concert Hall</strong>: apareceu com a ideia de que a performance <em>can be seen in</em> o local, ou seja, vista lá dentro.</li>
+<li><strong>on the center stage</strong>: usamos <em>on</em> porque os músicos estão sobre o palco.</li>
+<li><strong>at the Eastern Campus</strong>: aqui <em>Eastern Campus</em> é tratado como um lugar específico, não apenas “o lado leste”.</li>
+</ul>
+<h3>5. Vocabulário com mais de um significado</h3>
+<ul>
+<li><strong>Fan</strong> pode ser <em>fã</em>, mas nesta aula também apareceu como <em>leque</em> em <strong>fan dance</strong>.</li>
+<li><strong>Stage</strong> pode ser <em>estágio</em> em alguns contextos, mas na aula significava <strong>palco</strong>.</li>
+<li><strong>Set in</strong> não é “colocar em”. Em contexto de filme/história, significa <strong>se passa em / é ambientado em</strong>.</li>
+</ul>
+<h3>6. Sujeito e verbo</h3>
+<ul>
+<li>O <strong>sujeito</strong> é quem faz a ação: em <em>My sister loves heavy metal</em>, o sujeito é <strong>My sister</strong>.</li>
+<li>O <strong>verbo</strong> mostra a ação ou estado: em <em>My sister loves heavy metal</em>, o verbo é <strong>loves</strong>.</li>
+<li>Em frases com verbo <em>be</em>, o verbo pode ser <strong>is</strong> ou <strong>are</strong>: <em>That is...</em> / <em>We are...</em>.</li>
+</ul>
+</div>
+</section>
+<!-- ✅ FIM DA NOVA SEÇÃO -->
+<section>
+<h2 style="margin-bottom:8px;">Transcrição &amp; Gravação</h2>
+<div class="media-row">
+<!-- Transcrição sem link (apenas botão) -->
+<a class="media-btn" href="#" role="button">📄 Acessar transcrição</a>
+<!-- Vídeo da aula com o link que você mandou -->
+<a class="media-btn" href="https://youtu.be/z2R6MDVBt9Y" rel="noopener noreferrer" role="button" style="background:linear-gradient(180deg,#1f6fd1,#2f86e6);color:#fff;border:none;min-width:260px;" target="_blank">
+              🎥 Assistir gravação (acesso privado)
+            </a>
+</div>
+</section>
+<!-- ===== TABELA DE DISTRIBUIÇÃO DE FALA ===== -->
+<section aria-label="Distribuição de fala" class="speaking">
+<h2>Tempo de Fala (Talk Time)</h2>
+<table class="talk-table">
+<thead>
+<tr>
+<th>Quem falou</th>
+<th>Porcentagem</th>
+<th>Duração aproximada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-teacher">
+<td><span class="talk-label">César (Professor)</span></td>
+<td><span class="talk-percent">61%</span></td>
+<td class="talk-time">~37 minutos</td>
+</tr>
+<tr class="row-student">
+<td><span class="talk-label">Isabelle</span></td>
+<td><span class="talk-percent">39%</span></td>
+<td class="talk-time">~23 minutos</td>
+</tr>
+</tbody>
+</table>
+</section>
+<!-- ===== FIM TABELA ===== -->
+<section>
+<h2 style="margin-bottom:8px;">Homework</h2>
+<div class="homework">
+<p style="margin:0 0 8px 0;">
+  📌 <strong>Lição de casa:</strong>
+</p>
+<ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+<li>Ler este pós-aula de <strong>2 a 3 vezes na semana</strong>.</li>
+</ul>
+</div>
+<div style="margin-top:14px;">
+<a class="btn" href="https://wa.me" style="background:#25D366;border-radius:10px;box-shadow:none;">
+              💬 Falar comigo no WhatsApp
+            </a>
+</div>
+</section>
+</main>
+<footer>
+<p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">© 2026 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com</p>
+</footer>
+</article>
+</div>
+</body>
+</html>
